@@ -422,3 +422,45 @@ body.noscroll{overflow:hidden}
   .gpop{width:calc(100vw - 32px)}
 }
 @media print{.gpop,.termsline{display:none!important}.term{text-decoration:none;color:inherit}}
+
+/* info button and card */
+.flabel{display:flex;align-items:center;gap:2px;min-height:20px}
+.flabel-t{min-width:0}
+.ibtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-12px -16px -12px -6px;padding:0;border:0;background:none;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.ibtn-i{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid #BFD3E4;border-radius:50%;background:var(--paper);color:var(--deep);font-family:var(--serif);font-style:italic;font-weight:500;font-size:13px;line-height:1;transition:background .15s,border-color .15s,color .15s}
+.ibtn:hover .ibtn-i{background:var(--wash);border-color:var(--blue)}
+.ibtn[aria-expanded="true"] .ibtn-i{background:var(--blue);border-color:var(--blue);color:#fff}
+.isheet-scrim{position:fixed;inset:0;z-index:45;background:rgba(14,22,33,.32);display:flex;align-items:center;justify-content:center;padding:var(--s3);animation:fade .2s var(--ease) both}
+.isheet{width:100%;max-width:480px;max-height:calc(100vh - 48px);overflow:auto;background:var(--paper);border-radius:6px;box-shadow:0 1px 2px rgba(14,22,33,.08),0 16px 48px rgba(14,22,33,.18);animation:enter .26s var(--ease) both;padding:0 var(--s3) var(--s3)}
+.isheet-grab{display:none}
+.isheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s2);padding:var(--s3) 0 var(--s2);border-bottom:1px solid var(--hair)}
+.isheet-title{font-family:var(--serif);font-weight:400;font-size:24px;line-height:30px;margin:6px 0 0;color:var(--ink)}
+.isheet-x{flex:none;width:44px;height:44px;margin:-8px -12px 0 0;display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:50%;color:var(--ink3);cursor:pointer}
+.isheet-x:hover{color:var(--ink);background:var(--hair2)}
+.isheet-body{margin:0;padding:var(--s2) 0 0;display:flex;flex-direction:column;gap:var(--s2)}
+.isheet-body dt{font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);font-weight:500}
+.isheet-body dd{margin:6px 0 0;font-size:16px;line-height:25px;color:var(--ink)}
+.isheet-draft{display:inline-flex;align-items:center;gap:8px;margin-top:var(--s3);height:24px;padding:0 10px;border:1px dashed #BFD3E4;border-radius:12px;color:var(--ink3);font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+.draft-dot{width:6px;height:6px;border-radius:50%;background:var(--blue);opacity:.7}
+@media (max-width:640px){
+  .isheet-scrim{align-items:flex-end;padding:0}
+  .isheet{max-width:none;border-radius:12px 12px 0 0;max-height:85vh;padding:0 var(--s3) calc(var(--s3) + env(safe-area-inset-bottom));animation:rise .28s var(--ease) both}
+  .isheet-grab{display:block;width:36px;height:4px;border-radius:2px;background:#D5DBE1;margin:10px auto 0}
+  .isheet-head{padding-top:var(--s2)}
+  .isheet-body dd{font-size:17px;line-height:26px}
+}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.isheet{animation:none}}
+
+/* Unknown line and toggle */
+.unkline{margin:var(--s2) 0 0;padding:2px 0 2px var(--s2);border-left:2px solid var(--hair);font-size:14px;line-height:22px;color:var(--ink2)}
+.unkbtn{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;min-height:44px;margin:-6px 0 -10px -2px;padding:0 8px 0 2px;border:0;background:none;color:var(--ink3);font-size:14px;cursor:pointer}
+.unkbtn .box{flex:none;width:18px;height:18px;border:1px solid #9AA4AE;border-radius:3px;background:var(--paper);position:relative;transition:background .15s,border-color .15s}
+.unkbtn.on{color:var(--ink)}
+.unkbtn.on .box{background:var(--ink);border-color:var(--ink)}
+.unkbtn.on .box::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.num.off,.txt:disabled{opacity:.55}
+.num input:disabled,.txt:disabled{cursor:not-allowed}
+.hero-num.open{font-size:44px;color:var(--ink3)}
+@media print{.ibtn,.isheet-scrim,.unkline,.unkbtn{display:none!important}}
+
