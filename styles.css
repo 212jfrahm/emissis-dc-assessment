@@ -465,3 +465,6 @@ body.noscroll{overflow:hidden}
 @media print{.ibtn,.isheet-scrim,.unkline,.unkbtn{display:none!important}}
 
 @media (max-width:640px){.figs th{letter-spacing:.04em;font-size:11px;padding-right:8px}.figs td{padding-right:8px;font-size:13px}}
+
+.isheet-src{margin-top:12px;font-size:12px;line-height:18px;color:var(--ink3)}
+.srcyr{color:var(--ink3);font-size:12px;white-space:normal}
