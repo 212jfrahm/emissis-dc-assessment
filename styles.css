@@ -464,3 +464,4 @@ body.noscroll{overflow:hidden}
 .hero-num.open{font-size:44px;color:var(--ink3)}
 @media print{.ibtn,.isheet-scrim,.unkline,.unkbtn{display:none!important}}
 
+@media (max-width:640px){.figs th{letter-spacing:.04em;font-size:11px;padding-right:8px}.figs td{padding-right:8px;font-size:13px}}
